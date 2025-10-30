@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Apurva</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+
+  button {
+    padding: 10px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffcc00;
+    color: #222;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ffd633;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* Cake Styling */
+  .cake {
+    position: relative;
+    width: 160px;
+    height: 100px;
+    background: #ff9999;
+    border-radius: 10px 10px 0 0;
+    margin: 30px auto 20px;
+    box-shadow: 0 8px #e87d7d;
+  }
+
+  .layer {
+    position: absolute;
+    left: 0;
+    width: 160px;
+    height: 30px;
+    background: #ff8080;
+    border-radius: 8px;
+  }
+
+  .layer:nth-child(2) { top: 40px; background: #ff6666; }
+  .layer:nth-child(3) { top: 70px; background: #ff4d4d; }
+
+  .candles {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+  }
+
+  .candle {
+    width: 10px;
+    height: 40px;
+    background: #fff;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .flame {
+    width: 8px;
+    height: 15px;
+    background: orange;
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    top: -15px;
+    left: 1px;
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.1) rotate(3deg); opacity: 0.8; }
+  }
+
+  /* Envelope Styling */
+  .envelope-container {
+    position: relative;
+    width: 220px;
+    height: 140px;
+    background: #d9985f;
+    border: 2px solid #b17642;
+    border-radius: 6px;
+    margin: 10px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100px;
+    background: #b17642;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+  }
+
+  .open .envelope-flap {
+    transform: rotateX(180deg);
+  }
+
+  /* Note Styling */
+  .note {
+    margin: 20px auto 0;
+    width: 85vw;
+    max-width: 650px;
+    height: 200px;
+    background: #ffffff;
+    color: #333;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    padding: 20px;
+    text-align: left;
+    line-height: 1.5;
+    font-size: 0.9rem;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    white-space: pre-wrap;
+  }
+
+  .note.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .note::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .note::-webkit-scrollbar-thumb {
+    background: #999;
+    border-radius: 6px;
+  }
+
+  .note h2 {
+    color: #1e3c72;
+    margin-bottom: 10px;
+  }
+
+  /* Typing Effect */
+  .typed-text {
+    display: inline;
+    border-right: 2px solid #333;
+    white-space: pre-wrap;
+  }
+
+  @media (max-height: 700px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+    .envelope-container {
+      transform: scale(0.9);
+    }
+    .note {
+      height: 180px;
+      font-size: 0.85rem;
+    }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  /* Polaroid Page */
+  #polaroidPage {
+    flex-direction: column;
+  }
+
+  .polaroid {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    width: 220px;
+    margin-bottom: 15px;
+  }
+
+  .polaroid img {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .typed-cute {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffcc00;
+    border-right: 2px solid white;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .from-text {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #ffcc00;
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="container" id="startPage">
+  <h1>Is that you, Apurva?</h1>
+  <button onclick="nextPage(true)">Yes</button>
+  <button onclick="nextPage(false)">No</button>
+</div>
+
+<!-- Page 2 -->
+<div class="container hidden" id="cakePage">
+  <h1>🎂 Happy Birthday, Apurva 🎉</h1>
+  <p>Blow the candles by clicking below!</p>
+
+  <div class="cake">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+  </div>
+
+  <button onclick="blowCandles()">Blow Candles 🎈</button>
+</div>
+
+<!-- Page 3 -->
+<div class="container hidden" id="envelopePage">
+  <h1>You’ve got a birthday message 💌</h1>
+  <div class="envelope-container" id="envelope">
+    <div class="envelope-flap"></div>
+  </div>
+
+  <p style="font-size:1.1rem; margin-top:10px;">Are you absolutely ready to open the envelope?</p>
+  <button onclick="readyToOpen(false)">Yes</button>
+  <button onclick="readyToOpen(true)">Absolutely Ready 💪</button>
+
+  <div class="note hidden" id="note">
+    <h2>To the most greenest red flag 🌿</h2>
+    <p id="typedText" class="typed-text"></p>
+    <button id="nextBtn" class="hidden" onclick="showPolaroidPage()">Next ➡️</button>
+  </div>
+</div>
+
+<!-- Page 4 -->
+<div class="container hidden" id="polaroidPage">
+  <div class="polaroid">
+    <img src="image.jpeg" alt="Apurva photo">
+  </div>
+  <p id="cuteText" class="typed-cute"></p>
+  <p class="from-text">From,</p>
+<p>Bhrampkapty </p>
+</div>
+
+<audio id="birthdayMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  const startPage = document.getElementById("startPage");
+  const cakePage = document.getElementById("cakePage");
+  const envelopePage = document.getElementById("envelopePage");
+  const envelope = document.getElementById("envelope");
+  const note = document.getElementById("note");
+  const music = document.getElementById("birthdayMusic");
+  const typedText = document.getElementById("typedText");
+  const nextBtn = document.getElementById("nextBtn");
+  const polaroidPage = document.getElementById("polaroidPage");
+  const cuteText = document.getElementById("cuteText");
+
+  const message = `Happyyy birthdayzzz! I’m honestly not even sure if it’s today but I’ve decided it is and I’m celebrating anyway. 😌  
+Good people don’t come often, I’m just glad I met one and that I didn’t let my ego stop me from coming back to you again and again, even after the legendary disrespect (no need to remind you of that 👀).  
+You’ve taught me things and lessons that honestly feel like gold. Sometimes I wish I’d met you when you were my age, a little lighter mentally but then again, I would’ve been 12 😅 (since you’re 32 and I’m 23 now).  
+You really do mean a lot to me. And even though you say “har rishte ki ek umar hoti hai,” I just hope I get to stay in touch with you till the last artificial leaf falls off the tree 🍃(WAAH WAAH !!!!)  
+Live long, stay healthy, and may you find all the peace and happiness you truly deserve.`
+
+  document.addEventListener("click", () => {
+    if (music.paused) {
+      music.play().catch(err => console.log("Autoplay blocked:", err));
+    }
+  });
+
+  function nextPage(answer) {
+    if (answer === true) {
+      startPage.classList.add("hidden");
+      cakePage.classList.remove("hidden");
+    } else {
+      alert("Sorry, this message is specially customised for Apurva only!");
+    }
+  }
+
+  function blowCandles() {
+    const flames = document.querySelectorAll(".flame");
+    flames.forEach(f => f.style.display = "none");
+    startConfetti();
+    setTimeout(() => {
+      cakePage.classList.add("hidden");
+      envelopePage.classList.remove("hidden");
+    }, 2500);
+  }
+
+  function readyToOpen(isAbsolutelyReady) {
+    if (!isAbsolutelyReady) {
+      alert("Sorry, you have to be absolutely ready!");
+    } else {
+      envelope.classList.add("open");
+      setTimeout(() => {
+        note.classList.remove("hidden");
+        note.classList.add("show");
+        typeWriterEffect();
+      }, 800);
+    }
+  }
+
+  let i = 0;
+  function typeWriterEffect() {
+    if (i < message.length) {
+      typedText.innerHTML = message.substring(0, i) + "▌";
+      i++;
+      setTimeout(typeWriterEffect, 60); // slowed typing
+    } else {
+      typedText.innerHTML = message;
+      nextBtn.classList.remove("hidden");
+    }
+  }
+
+  function showPolaroidPage() {
+    envelopePage.classList.add("hidden");
+    polaroidPage.classList.remove("hidden");
+    typeCuteText();
+  }
+
+  // Typing + Backspace for "you were... are cute"
+  function typeCuteText() {
+    const text1 = "You were cute...";
+    const text2 = "You are cute 😉";
+    let index = 0;
+    function type1() {
+      if (index < text1.length) {
+        cuteText.textContent = text1.substring(0, index + 1);
+        index++;
+        setTimeout(type1, 120);
+      } else {
+        setTimeout(backspace, 1000);
+      }
+    }
+    function backspace() {
+      if (index > 4) {
+        cuteText.textContent = text1.substring(0, index - 1);
+        index--;
+        setTimeout(backspace, 80);
+      } else {
+        setTimeout(type2, 300);
+      }
+    }
+    let j = 0;
+    function type2() {
+      if (j < text2.length) {
+        cuteText.textContent = text2.substring(0, j + 1);
+        j++;
+        setTimeout(type2, 120);
+      }
+    }
+    type1();
+  }
+
+  // Confetti
+  function startConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = Array.from({length: 200}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 8 + 2,
+      color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+      speed: Math.random() * 3 + 2
+    }));
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+    }
+    function update() {
+      pieces.forEach(p => {
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0 - p.size;
+      });
+    }
+    function loop() {
+      draw();
+      update();
+      requestAnimationFrame(loop);
+    }
+    loop();
+    setTimeout(() => canvas.remove(), 3000);
+  }
+</script>
+</body>
+</html>
